@@ -4,13 +4,12 @@ Private gallery of personal logo concepts for **Allan Araújo Pinheiro** (allanp
 
 ## Structure
 
-- `index.html` — overview, links to the 3 galleries
-- `ideas-1.html` — gallery 1: the first 4 concepts (terminal monogram, prompt badge, pine, code frame)
-- `ideas-2.html` — gallery 2: 10 terminal-prompt concepts (05–14)
-- `ideas-3.html` — gallery 3: 10 profile-based concepts (15–24: teacher, full-stack, founder)
+- `index.html` — single page with all 24 concepts
 - `concepts/` — raw SVG source files (240x240 viewBox)
 
-Each gallery page shows every concept at 160px plus a **simplified favicon-size variant** (40px) with decorative details removed.
+Concepts 01–04: terminal monogram, prompt badge, pine, code frame · 05–14: terminal-prompt family · 15–24: profile-based (teacher, full-stack, founder).
+
+Every concept is shown at 160px plus a **simplified favicon-size variant** (40px) with decorative details removed.
 
 ## Palette
 
