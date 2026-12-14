@@ -15,6 +15,7 @@
   .card { background:#161b22; border:1px solid #30363d; border-radius:12px; padding:20px; text-align:center; }
   .card h2 { font-size:14px; margin:0 0 12px; }
   .card svg { width:180px; height:180px; }
+  .card img { width:180px; height:180px; }
   .card .note { font-size:11px; color:#8b949e; margin:10px 0 12px; min-height:28px; }
   button { font:inherit; font-size:12px; background:#21262d; color:#e6edf3; border:1px solid #30363d; border-radius:8px; padding:7px 14px; cursor:pointer; }
   button:hover { border-color:#7ee787; color:#7ee787; }
@@ -181,7 +182,7 @@
 
     <div class="printbox" style="margin-top:36px">
       <h2>Alternatives &mdash; iterating on the terminal window</h2>
-      <p>Live iterations on the 04 direction &mdash; a new alternative lands here every ~10 minutes until we call stop.</p>
+      <p>Live iterations on the 04 direction &mdash; 50 alternatives incoming, one design per commit, until we hit 50.</p>
       <div class="grid">
         <div class="card">
           <h2>04 &middot; alt-01 &mdash; prompt card</h2>
@@ -212,6 +213,12 @@
           <svg id="v-alt-05" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="240" rx="28" fill="#0a0e12"/><circle cx="120" cy="120" r="104" fill="none" stroke="#3fb950" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="4 6"/><circle cx="120" cy="120" r="92" fill="#161b22" stroke="#30363d" stroke-width="3"/><circle cx="100" cy="80" r="4" fill="#7ee787"/><circle cx="120" cy="80" r="4" fill="#56d364"/><circle cx="140" cy="80" r="4" fill="#484f58"/><text x="69" y="140" font-family="ui-monospace,Consolas,monospace" font-size="44" font-weight="700"><tspan fill="#7ee787">&gt;</tspan><tspan fill="#e6edf3">AP</tspan></text><rect x="157" y="106" width="14" height="34" fill="#7ee787"/></svg>
           <p class="note">Terminal as an emblem: dashed halo, window dots on top, &gt;AP centered. Reads as a badge &mdash; made for avatars and pins.</p>
           <button onclick="printFrom('v-alt-05')">Print this</button>
+        </div>
+        <div class="card">
+          <h2>04 &middot; alt-06 &mdash; syntax view</h2>
+          <img src="alts/04-alt-06.svg" alt="alt-06 syntax view">
+          <p class="note">Code as identity: [AP] in brackets, green like a string literal, gray comment underneath.</p>
+          <button onclick="printAlt(6)">Print this</button>
         </div>
       </div>
     </div>
@@ -248,6 +255,24 @@ function printFrom(id) {
   }
   document.body.classList.add('printing');
   window.print();
+}
+function printAlt(n) {
+  fetch('alts/04-alt-' + String(n).padStart(2, '0') + '.svg').then(function (r) { return r.text(); }).then(function (txt) {
+    var sheet = document.getElementById('sheet');
+    sheet.innerHTML = '<div class="sheet-title">04 &middot; alt-' + n + ' &mdash; A4 sticker sheet &middot; 6 per page &middot; cut on the dashed lines</div><div class="stgrid"></div>';
+    var grid = sheet.querySelector('.stgrid');
+    var holder = document.createElement('div');
+    holder.innerHTML = txt;
+    var proto = holder.querySelector('svg');
+    for (var i = 0; i < 6; i++) {
+      var c = document.createElement('div');
+      c.className = 'stcell';
+      c.appendChild(proto.cloneNode(true));
+      grid.appendChild(c);
+    }
+    document.body.classList.add('printing');
+    window.print();
+  });
 }
 window.addEventListener('afterprint', function () {
   document.getElementById('sheet').innerHTML = '';
