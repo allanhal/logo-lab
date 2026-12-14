@@ -4,12 +4,13 @@ Private gallery of personal logo concepts for **Allan Araújo Pinheiro** (allanp
 
 ## Structure
 
-- `index.html` — single page with all 24 concepts
-- `concepts/` — raw SVG source files (240x240 viewBox)
+- `index.html` — single page: shortlist first (renumbered 01–06), remaining 18 concepts in a collapsed "others" accordion
+- `concepts/` — raw static SVG source files (240x240 viewBox)
+- `animated/` — animated web variants of the 6 shortlisted concepts (blinking cursor; 03 adds a typing reveal, 05 a domain fade-in)
 
-Concepts 01–04: terminal monogram, prompt badge, pine, code frame · 05–14: terminal-prompt family · 15–24: profile-based (teacher, full-stack, founder).
+Shortlist (old numbers in parentheses): 01 Prompt badge (02) · 02 Underscore prompt (05) · 03 Path prompt (07) · 04 Terminal window (09) · 05 Wordmark (13) · 06 Lowercase wordmark (22).
 
-Every concept is shown at 160px plus a **simplified favicon-size variant** (40px) with decorative details removed.
+Every concept is shown at 160px plus a **simplified favicon-size variant** (40px) with decorative details removed; shortlisted concepts also show a live animated preview (96px).
 
 ## Palette
 
