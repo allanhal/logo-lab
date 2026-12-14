@@ -1,0 +1,7 @@
+<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+  <rect width="240" height="240" rx="28" fill="#0a0e12"/>
+  <polygon points="60,96 120,66 180,96 120,126" fill="#7ee787"/>
+  <path d="M180,96 L188,138" stroke="#56d364" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="188" cy="144" r="7" fill="#56d364"/>
+  <text x="94" y="198" font-family="ui-monospace,Consolas,monospace" font-size="44" font-weight="700" fill="#e6edf3">&gt;_</text>
+</svg>

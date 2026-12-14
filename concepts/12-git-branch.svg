@@ -1,0 +1,9 @@
+<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+  <rect width="240" height="240" rx="28" fill="#0a0e12"/>
+  <path d="M70,40 V200" stroke="#7ee787" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <circle cx="70" cy="40" r="12" fill="#7ee787"/>
+  <circle cx="70" cy="200" r="12" fill="#7ee787"/>
+  <path d="M70,110 Q130,110 160,150" stroke="#56d364" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <circle cx="160" cy="150" r="12" fill="#56d364"/>
+  <text x="150" y="228" font-family="ui-monospace,Consolas,monospace" font-size="18" fill="#8b949e">AP</text>
+</svg>

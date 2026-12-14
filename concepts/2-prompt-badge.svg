@@ -1,0 +1,5 @@
+<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="8" width="224" height="224" rx="40" fill="none" stroke="#7ee787" stroke-width="8"/>
+  <text x="52" y="152" font-family="ui-monospace,Consolas,monospace" font-size="92" font-weight="700" fill="#e6edf3">AP</text>
+  <rect x="176" y="90" width="22" height="66" fill="#7ee787"/>
+</svg>
