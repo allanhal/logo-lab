@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 · Terminal window — Logo Lab</title>
+<style>
+  body { background:#0d1117; color:#e6edf3; font-family:ui-monospace,Consolas,monospace; margin:0; padding:32px 24px 64px; }
+  .wrap { max-width:1000px; margin:0 auto; }
+  a.back { color:#7ee787; text-decoration:none; font-size:13px; }
+  a.back:hover { text-decoration:underline; }
+  h1 { font-size:22px; margin:14px 0 4px; }
+  .sub { color:#8b949e; font-size:13px; margin:0 0 28px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:20px; }
+  .card { background:#161b22; border:1px solid #30363d; border-radius:12px; padding:20px; text-align:center; }
+  .card h2 { font-size:14px; margin:0 0 12px; }
+  .card svg { width:180px; height:180px; }
+  .card .note { font-size:11px; color:#8b949e; margin:10px 0 12px; min-height:28px; }
+  button { font:inherit; font-size:12px; background:#21262d; color:#e6edf3; border:1px solid #30363d; border-radius:8px; padding:7px 14px; cursor:pointer; }
+  button:hover { border-color:#7ee787; color:#7ee787; }
+  .printbox { background:#161b22; border:1px solid #30363d; border-radius:12px; padding:24px; margin-top:36px; }
+  .printbox h2 { font-size:16px; margin:0 0 8px; }
+  .printbox p { color:#8b949e; font-size:12px; margin:0 0 16px; line-height:1.6; }
+  .btns { display:flex; gap:12px; flex-wrap:wrap; }
+  #sheet { display:none; }
+  @media print {
+    body.printing #app { display:none; }
+    body.printing #sheet { display:block; text-align:center; }
+    #sheet svg { width:65%; max-width:520px; height:auto; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="wrap">
+    <a class="back" href="index.html">&larr; back to all concepts</a>
+    <h1>04 &middot; Terminal window</h1>
+    <p class="sub">Mini terminal frame with green dots + &gt;AP inside. Every variant below can be printed.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2>medium (main)</h2>
+        <svg id="v-medium" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="240" rx="28" fill="#0a0e12"/><rect x="16" y="30" width="208" height="180" rx="12" fill="#161b22" stroke="#30363d" stroke-width="3"/><rect x="16" y="30" width="208" height="30" rx="12" fill="#21262d"/><circle cx="34" cy="45" r="6" fill="#7ee787"/><circle cx="50" cy="45" r="6" fill="#56d364"/><circle cx="66" cy="45" r="6" fill="#484f58"/><text x="32" y="150" font-family="ui-monospace,Consolas,monospace" font-size="60" font-weight="700"><tspan fill="#7ee787">&gt;</tspan><tspan fill="#e6edf3">AP</tspan></text><rect x="146" y="106" width="20" height="46" fill="#7ee787"/></svg>
+        <p class="note">The main design. Prints as a dark rounded card.</p>
+        <button onclick="printFrom('v-medium')">Print this</button>
+      </div>
+
+      <div class="card">
+        <h2>detailed</h2>
+        <svg id="v-detailed" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="240" rx="28" fill="#0a0e12"/><rect x="16" y="30" width="208" height="180" rx="12" fill="#161b22" stroke="#30363d" stroke-width="3"/><rect x="16" y="30" width="208" height="30" rx="12" fill="#21262d"/><circle cx="34" cy="45" r="6" fill="#7ee787"/><circle cx="50" cy="45" r="6" fill="#56d364"/><circle cx="66" cy="45" r="6" fill="#484f58"/><text x="32" y="136" font-family="ui-monospace,Consolas,monospace" font-size="54" font-weight="700"><tspan fill="#7ee787">&gt;</tspan><tspan fill="#e6edf3">AP</tspan></text><rect x="150" y="98" width="18" height="42" fill="#7ee787"/><text x="120" y="186" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="20" fill="#484f58">$ _</text></svg>
+        <p class="note">Adds the second terminal line. Prints as a dark card.</p>
+        <button onclick="printFrom('v-detailed')">Print this</button>
+      </div>
+
+      <div class="card">
+        <h2>minimal</h2>
+        <svg id="v-minimal" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="240" rx="28" fill="#0a0e12"/><text x="36" y="150" font-family="ui-monospace,Consolas,monospace" font-size="76" font-weight="700"><tspan fill="#7ee787">&gt;</tspan><tspan fill="#e6edf3">AP</tspan></text><rect x="176" y="96" width="22" height="58" fill="#7ee787"/></svg>
+        <p class="note">&gt;AP + cursor, no frame. Prints as a dark card.</p>
+        <button onclick="printFrom('v-minimal')">Print this</button>
+      </div>
+
+      <div class="card">
+        <h2>transparent</h2>
+        <svg id="v-transparent" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg"><text x="36" y="150" font-family="ui-monospace,Consolas,monospace" font-size="76" font-weight="700"><tspan fill="#7ee787">&gt;</tspan><tspan fill="#e6edf3">AP</tspan></text><rect x="176" y="96" width="22" height="58" fill="#7ee787"/></svg>
+        <p class="note">For dark backgrounds. On white paper the light AP won't show &mdash; use ink-saver below.</p>
+        <button onclick="printFrom('v-transparent')">Print this</button>
+      </div>
+
+      <div class="card">
+        <h2>animated (web)</h2>
+        <svg id="v-animated" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg"><style>.blink { animation: bl 1.06s infinite; } @keyframes bl { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }</style><rect width="240" height="240" rx="28" fill="#0a0e12"/><rect x="16" y="30" width="208" height="180" rx="12" fill="#161b22" stroke="#30363d" stroke-width="3"/><rect x="16" y="30" width="208" height="30" rx="12" fill="#21262d"/><circle cx="34" cy="45" r="6" fill="#7ee787"/><circle cx="50" cy="45" r="6" fill="#56d364"/><circle cx="66" cy="45" r="6" fill="#484f58"/><text x="32" y="150" font-family="ui-monospace,Consolas,monospace" font-size="60" font-weight="700"><tspan fill="#7ee787">&gt;</tspan><tspan fill="#e6edf3">AP</tspan></text><rect class="blink" x="146" y="106" width="20" height="46" fill="#7ee787"/></svg>
+        <p class="note">Blinking cursor for web use. Prints with the cursor frozen on.</p>
+        <button onclick="printFrom('v-animated')">Print this</button>
+      </div>
+
+      <div class="card">
+        <h2>favicon</h2>
+        <svg id="v-favicon" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="240" rx="28" fill="#0a0e12"/><text x="44" y="154" font-family="ui-monospace,Consolas,monospace" font-size="90" font-weight="700"><tspan fill="#7ee787">&gt;</tspan><tspan fill="#e6edf3">AP</tspan></text></svg>
+        <p class="note">Simplified for 16&ndash;48px sizes.</p>
+        <button onclick="printFrom('v-favicon')">Print this</button>
+      </div>
+    </div>
+
+    <div class="printbox">
+      <h2>Print options</h2>
+      <p><strong>Ink saver</strong> &mdash; dark charcoal + deep green on white paper, no background square. Best for normal printers.<br>
+         <strong>Dark badge</strong> &mdash; the logo exactly as shown on screen (prints a dark rounded square; suits stickers, dark stock, or a color laser).</p>
+      <div class="btns">
+        <button onclick="printFrom('p-ink')">Print &mdash; ink saver (white paper)</button>
+        <button onclick="printFrom('p-dark')">Print &mdash; dark badge (as shown)</button>
+      </div>
+    </div>
+
+    <div style="display:none" aria-hidden="true">
+      <svg id="p-ink" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg"><text x="36" y="150" font-family="ui-monospace,Consolas,monospace" font-size="76" font-weight="700"><tspan fill="#1a7f37">&gt;</tspan><tspan fill="#24292f">AP</tspan></text><rect x="176" y="96" width="22" height="58" fill="#1a7f37"/></svg>
+      <svg id="p-dark" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="240" rx="28" fill="#0a0e12"/><rect x="16" y="30" width="208" height="180" rx="12" fill="#161b22" stroke="#30363d" stroke-width="3"/><rect x="16" y="30" width="208" height="30" rx="12" fill="#21262d"/><circle cx="34" cy="45" r="6" fill="#7ee787"/><circle cx="50" cy="45" r="6" fill="#56d364"/><circle cx="66" cy="45" r="6" fill="#484f58"/><text x="32" y="150" font-family="ui-monospace,Consolas,monospace" font-size="60" font-weight="700"><tspan fill="#7ee787">&gt;</tspan><tspan fill="#e6edf3">AP</tspan></text><rect x="146" y="106" width="20" height="46" fill="#7ee787"/></svg>
+    </div>
+  </div>
+</div>
+
+<div id="sheet"></div>
+
+<script>
+function printFrom(id) {
+  var src = document.getElementById(id);
+  var sheet = document.getElementById('sheet');
+  sheet.innerHTML = '';
+  var svg = src.cloneNode(true);
+  svg.removeAttribute('id');
+  var st = svg.querySelector('style');
+  if (st) st.remove();
+  var bl = svg.querySelector('.blink');
+  if (bl) bl.removeAttribute('class');
+  svg.setAttribute('width', '520');
+  svg.setAttribute('height', '520');
+  sheet.appendChild(svg);
+  document.body.classList.add('printing');
+  window.print();
+}
+window.addEventListener('afterprint', function () {
+  document.getElementById('sheet').innerHTML = '';
+  document.body.classList.remove('printing');
+});
+</script>
+</body>
+</html>
