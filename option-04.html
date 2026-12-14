@@ -23,10 +23,14 @@
   .printbox p { color:#8b949e; font-size:12px; margin:0 0 16px; line-height:1.6; }
   .btns { display:flex; gap:12px; flex-wrap:wrap; }
   #sheet { display:none; }
+  @page { size: A4; margin: 10mm; }
   @media print {
     body.printing #app { display:none; }
-    body.printing #sheet { display:block; text-align:center; }
-    #sheet svg { width:65%; max-width:520px; height:auto; }
+    body.printing #sheet { display:block; }
+    #sheet .sheet-title { font-size:11px; color:#333; margin:0 0 5mm; }
+    #sheet .stgrid { display:grid; grid-template-columns:repeat(2,86mm); grid-auto-rows:86mm; gap:6mm; justify-content:center; }
+    #sheet .stcell { border:0.3mm dashed #999; }
+    #sheet .stcell svg { width:100%; height:100%; display:block; }
   }
 </style>
 </head>
@@ -82,13 +86,97 @@
     </div>
 
     <div class="printbox">
-      <h2>Print options</h2>
-      <p><strong>Ink saver</strong> &mdash; dark charcoal + deep green on white paper, no background square. Best for normal printers.<br>
-         <strong>Dark badge</strong> &mdash; the logo exactly as shown on screen (prints a dark rounded square; suits stickers, dark stock, or a color laser).</p>
+      <h2>Print options &mdash; A4 sticker sheets</h2>
+      <p>Every print button produces an <strong>A4 sticker sheet</strong>: 6 stickers per page, spaced with dashed cut lines.<br>
+         <strong>Ink saver</strong> &mdash; dark charcoal + deep green on white paper, no background square. Best for normal printers.<br>
+         <strong>Dark badge</strong> &mdash; the logo exactly as shown on screen (dark rounded stickers; suits stickers, dark stock, or a color laser).</p>
       <div class="btns">
         <button onclick="printFrom('p-ink')">Print &mdash; ink saver (white paper)</button>
         <button onclick="printFrom('p-dark')">Print &mdash; dark badge (as shown)</button>
       </div>
+    </div>
+
+    <div class="printbox" style="margin-top:36px">
+      <h2>Blueprint &mdash; why every decision (medium / main)</h2>
+      <p>The main design, annotated. Each number points at the exact spot in the logo where the decision lives.</p>
+      <svg viewBox="0 0 980 600" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto" role="img" aria-label="Annotated medium logo design">
+        <!-- the logo (medium/main) -->
+        <g transform="translate(56,110) scale(1.45)">
+          <rect width="240" height="240" rx="28" fill="#0a0e12"/>
+          <rect x="16" y="30" width="208" height="180" rx="12" fill="#161b22" stroke="#30363d" stroke-width="3"/>
+          <rect x="16" y="30" width="208" height="30" rx="12" fill="#21262d"/>
+          <circle cx="34" cy="45" r="6" fill="#7ee787"/>
+          <circle cx="50" cy="45" r="6" fill="#56d364"/>
+          <circle cx="66" cy="45" r="6" fill="#484f58"/>
+          <text x="32" y="150" font-family="ui-monospace,Consolas,monospace" font-size="60" font-weight="700"><tspan fill="#7ee787">&gt;</tspan><tspan fill="#e6edf3">AP</tspan></text>
+          <rect x="146" y="106" width="20" height="46" fill="#7ee787"/>
+        </g>
+        <!-- leader lines -->
+        <g fill="none" stroke="#484f58" stroke-width="1.5" stroke-dasharray="4 4">
+          <polyline points="90,130 444,130 444,66 455,66"/>
+          <polyline points="94,284 438,284 438,132 455,132"/>
+          <polyline points="244,175 432,175 432,198 455,198"/>
+          <polyline points="105,189 105,214 426,214 426,264 455,264"/>
+          <polyline points="126,305 420,305 420,330 455,330"/>
+          <polyline points="214,330 414,330 414,396 455,396"/>
+          <polyline points="296,297 408,297 408,462 455,462"/>
+          <polyline points="390,410 402,410 402,528 455,528"/>
+        </g>
+        <!-- numbered markers -->
+        <g font-family="ui-monospace,Consolas,monospace" font-weight="700">
+          <circle cx="76" cy="130" r="13" fill="#7ee787" stroke="#0a0e12" stroke-width="3"/><text x="76" y="135" text-anchor="middle" font-size="14" fill="#0a0e12">1</text>
+          <circle cx="80" cy="284" r="13" fill="#7ee787" stroke="#0a0e12" stroke-width="3"/><text x="80" y="289" text-anchor="middle" font-size="14" fill="#0a0e12">2</text>
+          <circle cx="230" cy="175" r="13" fill="#7ee787" stroke="#0a0e12" stroke-width="3"/><text x="230" y="180" text-anchor="middle" font-size="14" fill="#0a0e12">3</text>
+          <circle cx="105" cy="175" r="13" fill="#7ee787" stroke="#0a0e12" stroke-width="3"/><text x="105" y="180" text-anchor="middle" font-size="14" fill="#0a0e12">4</text>
+          <circle cx="112" cy="305" r="13" fill="#7ee787" stroke="#0a0e12" stroke-width="3"/><text x="112" y="310" text-anchor="middle" font-size="14" fill="#0a0e12">5</text>
+          <circle cx="200" cy="330" r="13" fill="#7ee787" stroke="#0a0e12" stroke-width="3"/><text x="200" y="335" text-anchor="middle" font-size="14" fill="#0a0e12">6</text>
+          <circle cx="282" cy="297" r="13" fill="#7ee787" stroke="#0a0e12" stroke-width="3"/><text x="282" y="302" text-anchor="middle" font-size="14" fill="#0a0e12">7</text>
+          <circle cx="376" cy="410" r="13" fill="#7ee787" stroke="#0a0e12" stroke-width="3"/><text x="376" y="415" text-anchor="middle" font-size="14" fill="#0a0e12">8</text>
+        </g>
+        <!-- callout labels -->
+        <g font-family="ui-monospace,Consolas,monospace">
+          <circle cx="468" cy="66" r="13" fill="#7ee787"/><text x="468" y="71" text-anchor="middle" font-size="14" font-weight="700" fill="#0a0e12">1</text>
+          <text x="494" y="62" font-size="15" font-weight="700" fill="#e6edf3">Dark canvas</text>
+          <text x="494" y="80" font-size="12" fill="#8b949e">Same dark as allanpinheiro.com &mdash; the logo</text>
+          <text x="494" y="96" font-size="12" fill="#8b949e">lives in its world; max contrast for green.</text>
+
+          <circle cx="468" cy="132" r="13" fill="#7ee787"/><text x="468" y="137" text-anchor="middle" font-size="14" font-weight="700" fill="#0a0e12">2</text>
+          <text x="494" y="128" font-size="15" font-weight="700" fill="#e6edf3">Terminal window</text>
+          <text x="494" y="146" font-size="12" fill="#8b949e">The mark is an app you open every day &mdash;</text>
+          <text x="494" y="162" font-size="12" fill="#8b949e">instantly reads &ldquo;developer terminal&rdquo;.</text>
+
+          <circle cx="468" cy="198" r="13" fill="#7ee787"/><text x="468" y="203" text-anchor="middle" font-size="14" font-weight="700" fill="#0a0e12">3</text>
+          <text x="494" y="194" font-size="15" font-weight="700" fill="#e6edf3">Title bar</text>
+          <text x="494" y="212" font-size="12" fill="#8b949e">#21262d chrome sells the metaphor at a</text>
+          <text x="494" y="228" font-size="12" fill="#8b949e">glance and stabilizes the top edge.</text>
+
+          <circle cx="468" cy="264" r="13" fill="#7ee787"/><text x="468" y="269" text-anchor="middle" font-size="14" font-weight="700" fill="#0a0e12">4</text>
+          <text x="494" y="260" font-size="15" font-weight="700" fill="#e6edf3">Traffic dots</text>
+          <text x="494" y="278" font-size="12" fill="#8b949e">macOS window dots, green-led: alive.</text>
+          <text x="494" y="294" font-size="12" fill="#8b949e">Gray third keeps it from reading as candy.</text>
+
+          <circle cx="468" cy="330" r="13" fill="#7ee787"/><text x="468" y="335" text-anchor="middle" font-size="14" font-weight="700" fill="#0a0e12">5</text>
+          <text x="494" y="326" font-size="15" font-weight="700" fill="#e6edf3">&gt; prompt</text>
+          <text x="494" y="344" font-size="12" fill="#8b949e">The shell prompt &mdash; your daily tool</text>
+          <text x="494" y="360" font-size="12" fill="#8b949e">(allan@dev:~). Brand green #7ee787.</text>
+
+          <circle cx="468" cy="396" r="13" fill="#7ee787"/><text x="468" y="401" text-anchor="middle" font-size="14" font-weight="700" fill="#0a0e12">6</text>
+          <text x="494" y="392" font-size="15" font-weight="700" fill="#e6edf3">AP initials</text>
+          <text x="494" y="410" font-size="12" fill="#8b949e">Initials in bright #e6edf3, monospace</text>
+          <text x="494" y="426" font-size="12" fill="#8b949e">like the prompt &mdash; readable at 16px.</text>
+
+          <circle cx="468" cy="462" r="13" fill="#7ee787"/><text x="468" y="467" text-anchor="middle" font-size="14" font-weight="700" fill="#0a0e12">7</text>
+          <text x="494" y="458" font-size="15" font-weight="700" fill="#e6edf3">Block cursor</text>
+          <text x="494" y="476" font-size="12" fill="#8b949e">Mid-typing, alive, an invitation: blinks</text>
+          <text x="494" y="492" font-size="12" fill="#8b949e">on web, doubles as the favicon.</text>
+
+          <circle cx="468" cy="528" r="13" fill="#7ee787"/><text x="468" y="533" text-anchor="middle" font-size="14" font-weight="700" fill="#0a0e12">8</text>
+          <text x="494" y="524" font-size="15" font-weight="700" fill="#e6edf3">Rounded corners</text>
+          <text x="494" y="542" font-size="12" fill="#8b949e">rx 28 out / 12 in &mdash; friendly app-icon</text>
+          <text x="494" y="558" font-size="12" fill="#8b949e">shape that survives favicon size.</text>
+        </g>
+      </svg>
+      <p style="color:#8b949e;font-size:12px;margin:14px 0 0">One voice: the terminal is your daily tool, the prompt is how you speak, the cursor is the life, AP is you &mdash; and the green ties it all to allanpinheiro.com.</p>
     </div>
 
     <div style="display:none" aria-hidden="true">
@@ -104,16 +192,23 @@
 function printFrom(id) {
   var src = document.getElementById(id);
   var sheet = document.getElementById('sheet');
-  sheet.innerHTML = '';
-  var svg = src.cloneNode(true);
-  svg.removeAttribute('id');
-  var st = svg.querySelector('style');
-  if (st) st.remove();
-  var bl = svg.querySelector('.blink');
-  if (bl) bl.removeAttribute('class');
-  svg.setAttribute('width', '520');
-  svg.setAttribute('height', '520');
-  sheet.appendChild(svg);
+  var clone = function () {
+    var svg = src.cloneNode(true);
+    svg.removeAttribute('id');
+    var st = svg.querySelector('style');
+    if (st) st.remove();
+    var bl = svg.querySelector('.blink');
+    if (bl) bl.removeAttribute('class');
+    return svg;
+  };
+  sheet.innerHTML = '<div class="sheet-title">04 &middot; Terminal window &mdash; A4 sticker sheet &middot; 6 per page &middot; cut on the dashed lines</div><div class="stgrid"></div>';
+  var grid = sheet.querySelector('.stgrid');
+  for (var i = 0; i < 6; i++) {
+    var cell = document.createElement('div');
+    cell.className = 'stcell';
+    cell.appendChild(clone());
+    grid.appendChild(cell);
+  }
   document.body.classList.add('printing');
   window.print();
 }
