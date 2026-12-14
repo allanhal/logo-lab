@@ -4,5 +4,5 @@
   <rect x="27" y="27" width="186" height="186" rx="28" fill="none" stroke="#3fb950" stroke-width="2" opacity="0.55"/>
   <text x="60" y="146" font-family="ui-monospace,Consolas,monospace" font-size="84" font-weight="700" fill="#e6edf3">AP</text>
   <rect x="178" y="92" width="20" height="58" fill="#7ee787"/>
-  <text x="60" y="196" font-family="ui-monospace,Consolas,monospace" font-size="15" fill="#8b949e">allanpinheiro.com</text>
+  <text x="120" y="196" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="15" fill="#8b949e">allanpinheiro.com</text>
 </svg>
