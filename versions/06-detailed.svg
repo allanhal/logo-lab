@@ -1,0 +1,8 @@
+<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+  <rect width="240" height="240" rx="28" fill="#0a0e12"/>
+  <text x="24" y="104" font-family="ui-monospace,Consolas,monospace" font-size="40" font-weight="700" fill="#e6edf3">allan</text>
+  <rect x="24" y="120" width="192" height="2" fill="#30363d"/>
+  <text x="24" y="170" font-family="ui-monospace,Consolas,monospace" font-size="40" font-weight="700" fill="#7ee787">pinheiro</text>
+  <rect x="216" y="144" width="14" height="32" fill="#3fb950"/>
+  <text x="24" y="212" font-family="ui-monospace,Consolas,monospace" font-size="15" fill="#8b949e">allanpinheiro.com</text>
+</svg>
