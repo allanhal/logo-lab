@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 · Terminal window — 3D (Three.js)</title>
+<style>
+  html, body { margin:0; height:100%; overflow:hidden; background:#05080c; color:#e6edf3; font-family:ui-monospace,Consolas,monospace; }
+  canvas#scene { position:fixed; inset:0; display:block; }
+  #ui { position:fixed; top:0; left:0; right:0; padding:14px 22px; z-index:5; pointer-events:none; }
+  #ui a { pointer-events:auto; }
+  a.back { color:#7ee787; text-decoration:none; font-size:13px; display:inline-block; padding:12px 0; }
+  a.back:hover { text-decoration:underline; }
+  h1 { font-size:19px; margin:2px 0 6px; }
+  h1 .dim { color:#8b949e; font-weight:400; }
+  .sub { color:#8b949e; font-size:13px; margin:0; max-width:600px; line-height:1.55; }
+  .sub a { color:#58a6ff; }
+  #hint { position:fixed; bottom:14px; left:0; right:0; text-align:center; color:#484f58; font-size:12px; z-index:5; pointer-events:none; }
+  #fallback { display:none; position:fixed; inset:0; align-items:center; justify-content:center; text-align:center; padding:24px; color:#8b949e; font-size:14px; line-height:1.7; z-index:10; background:#05080c; }
+  #fallback.show { display:flex; }
+  #fallback a { color:#7ee787; }
+</style>
+</head>
+<body>
+<div id="ui">
+  <a class="back" href="option-04.html">&larr; back to 04 variants</a>
+  <h1>04 · Terminal window <span class="dim">— 3D</span></h1>
+  <p class="sub">The medium design rebuilt in Three.js — real extruded layers, not a flat image.
+  Drag to orbit, scroll/pinch to zoom. The cursor still blinks at the same 1.06s.
+  See the <a href="option-04.html">2D variants page</a> or the <a href="index.html">full shortlist</a>.</p>
+</div>
+<div id="hint">drag to orbit · scroll to zoom</div>
+<canvas id="scene"></canvas>
+<div id="fallback"><div>WebGL could not start on this device.<br>
+The 2D versions are on the <a href="option-04.html">option-04 page</a>.</div></div>
+
+<script>
+  // If the 3D module never boots (no WebGL / CDN blocked), show the fallback.
+  setTimeout(function () {
+    if (!window.__logo3d_ok) {
+      document.getElementById('fallback').classList.add('show');
+      document.getElementById('hint').style.display = 'none';
+    }
+  }, 6000);
+</script>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const canvas = document.getElementById('scene');
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+} catch (e) {
+  document.getElementById('fallback').classList.add('show');
+  document.getElementById('hint').style.display = 'none';
+  throw e;
+}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x05080c);
+
+const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(0, 0.5, 7.4);
+
+// ---- lights ----------------------------------------------------------------
+scene.add(new THREE.AmbientLight(0xb0c0d0, 0.5));
+const key = new THREE.DirectionalLight(0xffffff, 1.4);
+key.position.set(3, 4, 5);
+scene.add(key);
+const rim = new THREE.DirectionalLight(0x58a6ff, 0.5);
+rim.position.set(-4, 2, -3);
+scene.add(rim);
+const glow = new THREE.PointLight(0x7ee787, 8, 14, 2);
+glow.position.set(0, -2.2, 2.6);
+scene.add(glow);
+
+// ---- helpers -----------------------------------------------------------------
+// The 2D logo is authored on a 240x240 grid; map it 1:1 into world units (÷60).
+const S = 1 / 60;
+const sx = (x) => (x - 120) * S;
+const sy = (y) => (120 - y) * S;
+
+function roundedRect(w, h, r) {
+  const s = new THREE.Shape();
+  const x = -w / 2, y = -h / 2;
+  s.moveTo(x + r, y);
+  s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+  s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+  s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+  return s;
+}
+
+function extrude(shape, depth, mat, z) {
+  const g = new THREE.ExtrudeGeometry(shape, {
+    depth, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02,
+    bevelSegments: 2, curveSegments: 12
+  });
+  g.translate(0, 0, -depth / 2);
+  const m = new THREE.Mesh(g, mat);
+  m.position.z = z;
+  return m;
+}
+
+// ---- backdrop + floor shadow --------------------------------------------------
+{
+  const bc = document.createElement('canvas'); bc.width = bc.height = 512;
+  const b = bc.getContext('2d');
+  const bg = b.createRadialGradient(256, 210, 40, 256, 256, 360);
+  bg.addColorStop(0, '#111c24'); bg.addColorStop(1, '#05080c');
+  b.fillStyle = bg; b.fillRect(0, 0, 512, 512);
+  const bt = new THREE.CanvasTexture(bc); bt.colorSpace = THREE.SRGBColorSpace;
+  const backdrop = new THREE.Mesh(new THREE.PlaneGeometry(44, 44), new THREE.MeshBasicMaterial({ map: bt }));
+  backdrop.position.z = -8;
+  scene.add(backdrop);
+}
+{
+  const sc = document.createElement('canvas'); sc.width = sc.height = 256;
+  const s = sc.getContext('2d');
+  const g = s.createRadialGradient(128, 128, 8, 128, 128, 122);
+  g.addColorStop(0, 'rgba(0,0,0,0.55)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  s.fillStyle = g; s.fillRect(0, 0, 256, 256);
+  const shadow = new THREE.Mesh(
+    new THREE.PlaneGeometry(6, 2.6),
+    new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false })
+  );
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.position.set(0, -2.7, -0.2);
+  scene.add(shadow);
+}
+
+// ---- the logo, as real geometry ----------------------------------------------
+const cardGroup = new THREE.Group();
+scene.add(cardGroup);
+
+// card: 240x240 rx28 #0a0e12
+cardGroup.add(extrude(
+  roundedRect(240 * S, 240 * S, 28 * S), 0.2,
+  new THREE.MeshStandardMaterial({ color: 0x0a0e12, roughness: 0.35, metalness: 0.2 }),
+  0
+));
+
+// window: 208x180 rx12 #161b22 with #30363d stroke
+const winZ = 0.13;
+const winShape = roundedRect(208 * S, 180 * S, 12 * S);
+cardGroup.add(extrude(winShape, 0.05,
+  new THREE.MeshStandardMaterial({ color: 0x161b22, roughness: 0.55, metalness: 0.1 }),
+  winZ
+));
+const stroke = new THREE.LineLoop(
+  new THREE.BufferGeometry().setFromPoints(winShape.getPoints(48)),
+  new THREE.LineBasicMaterial({ color: 0x30363d })
+);
+stroke.position.z = winZ + 0.027;
+cardGroup.add(stroke);
+
+// title bar: 208x30 rx12 #21262d
+cardGroup.add(extrude(
+  roundedRect(208 * S, 30 * S, 12 * S), 0.05,
+  new THREE.MeshStandardMaterial({ color: 0x21262d, roughness: 0.45, metalness: 0.15 }),
+  winZ + 0.04
+));
+
+// traffic dots: #7ee787 / #56d364 / #484f58 at (34|50|66, 45) r6
+const dotColors = [0x7ee787, 0x56d364, 0x484f58];
+const dotXs = [34, 50, 66];
+for (let i = 0; i < 3; i++) {
+  const dot = new THREE.Mesh(
+    new THREE.CylinderGeometry(6 * S, 6 * S, 0.07, 24),
+    new THREE.MeshStandardMaterial({
+      color: dotColors[i],
+      emissive: dotColors[i],
+      emissiveIntensity: i === 2 ? 0.15 : 0.6,
+      roughness: 0.3
+    })
+  );
+  dot.rotation.x = Math.PI / 2;
+  dot.position.set(sx(dotXs[i]), sy(45), winZ + 0.075);
+  cardGroup.add(dot);
+}
+
+// ">AP" text: crisp canvas texture (monospace, same coords as the SVG),
+// lit + slightly self-lit so it stays readable from any angle.
+{
+  const c = document.createElement('canvas'); c.width = c.height = 1024;
+  const ctx = c.getContext('2d');
+  const k = 1024 / 240;
+  ctx.font = '700 ' + (60 * k) + 'px ui-monospace, Consolas, "Courier New", monospace';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#7ee787';
+  ctx.fillText('>', 32 * k, 150 * k);
+  const w = ctx.measureText('>').width;
+  ctx.fillStyle = '#e6edf3';
+  ctx.fillText('AP', 32 * k + w, 150 * k);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const textPlane = new THREE.Mesh(
+    new THREE.PlaneGeometry(240 * S, 240 * S),
+    new THREE.MeshStandardMaterial({
+      map: tex, transparent: true,
+      emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.55,
+      roughness: 0.4, metalness:0
+    })
+  );
+  textPlane.position.z = winZ + 0.028;
+  cardGroup.add(textPlane);
+}
+
+// blinking cursor: 20x46 #7ee787 at (146,106)
+const cursor = new THREE.Mesh(
+  new THREE.BoxGeometry(20 * S, 46 * S, 0.05),
+  new THREE.MeshStandardMaterial({ color: 0x7ee787, emissive: 0x7ee787, emissiveIntensity: 1.1, roughness: 0.3 })
+);
+cursor.position.set(sx(156), sy(129), winZ + 0.055);
+cardGroup.add(cursor);
+
+// ---- interaction ---------------------------------------------------------------
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.enablePan = false;
+controls.minDistance = 4.5;
+controls.maxDistance = 12;
+controls.minPolarAngle = 0.5;
+controls.maxPolarAngle = 2.5;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 1.1;
+controls.addEventListener('start', () => { controls.autoRotate = false; });
+
+// ---- loop ----------------------------------------------------------------------
+const clock = new THREE.Clock();
+function tick() {
+  requestAnimationFrame(tick);
+  const t = clock.getElapsedTime();
+  cardGroup.position.y = 0.12 * Math.sin(t * 0.9);
+  cardGroup.rotation.z = 0.015 * Math.sin(t * 0.6);
+  cursor.visible = (t % 1.06) < 0.53;   // same rhythm as the SVG blink
+  glow.intensity = 8 + Math.sin(t * 2.1) * 2.5;
+  controls.update();
+  renderer.render(scene, camera);
+  window.__logo3d_ok = true;
+}
+tick();
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+</body>
+</html>
