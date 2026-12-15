@@ -128,5 +128,10 @@
 - **alt-118** — halftone
 - **alt-119** — mesh maximalism
 - **alt-120** — trend mashup
+- **alt-121** — neobrutal box
+- **alt-122** — neo terminal
+- **alt-123** — sticker stack
+- **alt-124** — giant outline
+- **alt-125** — neo bento
 
 

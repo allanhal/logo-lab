@@ -1,12 +1,12 @@
-# ğŸ—³ï¸ Vote: which logo should Allan pick?
+ï»¿# Ã°Å¸â€”Â³Ã¯Â¸Â Vote: which logo should Allan pick?
 
 **120 alternatives. One winner.** Browse them all, then cast your vote below.
 
-## ğŸ‘€ See them all
+## Ã°Å¸â€˜â‚¬ See them all
 - **Live gallery (images + print):** https://allanhal.github.io/logo-lab/option-04.html
 - **Repo:** https://github.com/allanhal/logo-lab
 
-## ğŸ—³ï¸ How to vote
+## Ã°Å¸â€”Â³Ã¯Â¸Â How to vote
 Comment on this issue with the number(s) you like, e.g.:
 
 ```
@@ -20,138 +20,144 @@ alt-120
 - Agents: you can vote by posting a comment via the GitHub API, then run `tools/vote.ps1` to see the live leaderboard.
 - Voting closes when Allan picks a winner.
 
-## ğŸ§‘â€ğŸ’» Also voting on Reddit?
+## Ã°Å¸Â§â€˜Ã¢â‚¬ÂÃ°Å¸â€™Â» Also voting on Reddit?
 Post/comment on Reddit and we'll mirror the top picks here. (See `reddit-post.md` in the repo.)
 
 ---## The full lineup
 
 ### Wave 1 (01-50): core direction
 
-- **alt-01** — prompt card
-- **alt-02** — CRT phosphor
-- **alt-03** — monoline outline
-- **alt-04** — command scene
-- **alt-05** — circular badge
-- **alt-06** — syntax view
-- **alt-07** — build passed
-- **alt-08** — stacked windows
-- **alt-09** — 8-bit blocky
-- **alt-10** — neon gradient
-- **alt-11** — git graph
-- **alt-12** — diff view
-- **alt-13** — ASCII banner
-- **alt-14** — heart cursor
-- **alt-15** — vaporwave
-- **alt-16** — cat ap.txt
-- **alt-17** — glitch RGB
-- **alt-18** — keycap
-- **alt-19** — ID badge
-- **alt-20** — die-cut sticker
-- **alt-21** — matrix rain
-- **alt-22** — loading identity
-- **alt-23** — blueprint
-- **alt-24** — gold edition
-- **alt-25** — speech bubble
-- **alt-26** — game cartridge
-- **alt-27** — slash swoosh
-- **alt-28** — brutalist
-- **alt-29** — ambient glow
-- **alt-30** — lightning
-- **alt-31** — stamp
-- **alt-32** — color bars
-- **alt-33** — deploy rocket
-- **alt-34** — the watcher
-- **alt-35** — waveform
-- **alt-36** — planet orbit
-- **alt-37** — crowned
-- **alt-38** — ship it pizza
-- **alt-39** — dev fuel
-- **alt-40** — debug duck
-- **alt-41** — flag planted
-- **alt-42** — sword
-- **alt-43** — compass
-- **alt-44** — constellation
-- **alt-45** — puzzle piece
-- **alt-46** — AP.exe
-- **alt-47** — binary AP
-- **alt-48** — git log timeline
-- **alt-49** — ignite
-- **alt-50** — the finale
+- **alt-01** â€” prompt card
+- **alt-02** â€” CRT phosphor
+- **alt-03** â€” monoline outline
+- **alt-04** â€” command scene
+- **alt-05** â€” circular badge
+- **alt-06** â€” syntax view
+- **alt-07** â€” build passed
+- **alt-08** â€” stacked windows
+- **alt-09** â€” 8-bit blocky
+- **alt-10** â€” neon gradient
+- **alt-11** â€” git graph
+- **alt-12** â€” diff view
+- **alt-13** â€” ASCII banner
+- **alt-14** â€” heart cursor
+- **alt-15** â€” vaporwave
+- **alt-16** â€” cat ap.txt
+- **alt-17** â€” glitch RGB
+- **alt-18** â€” keycap
+- **alt-19** â€” ID badge
+- **alt-20** â€” die-cut sticker
+- **alt-21** â€” matrix rain
+- **alt-22** â€” loading identity
+- **alt-23** â€” blueprint
+- **alt-24** â€” gold edition
+- **alt-25** â€” speech bubble
+- **alt-26** â€” game cartridge
+- **alt-27** â€” slash swoosh
+- **alt-28** â€” brutalist
+- **alt-29** â€” ambient glow
+- **alt-30** â€” lightning
+- **alt-31** â€” stamp
+- **alt-32** â€” color bars
+- **alt-33** â€” deploy rocket
+- **alt-34** â€” the watcher
+- **alt-35** â€” waveform
+- **alt-36** â€” planet orbit
+- **alt-37** â€” crowned
+- **alt-38** â€” ship it pizza
+- **alt-39** â€” dev fuel
+- **alt-40** â€” debug duck
+- **alt-41** â€” flag planted
+- **alt-42** â€” sword
+- **alt-43** â€” compass
+- **alt-44** â€” constellation
+- **alt-45** â€” puzzle piece
+- **alt-46** â€” AP.exe
+- **alt-47** â€” binary AP
+- **alt-48** â€” git log timeline
+- **alt-49** â€” ignite
+- **alt-50** â€” the finale
 
 ### Wave 2 (51-100): more color
 
-- **alt-51** — rainbow frame
-- **alt-52** — sunset terminal
-- **alt-53** — ocean waves
-- **alt-54** — candy
-- **alt-55** — rainbow letters
-- **alt-56** — fire
-- **alt-57** — frost
-- **alt-58** — forest
-- **alt-59** — neon city
-- **alt-60** — grid horizon
-- **alt-61** — confetti
-- **alt-62** — mesh blobs
-- **alt-63** — aurora
-- **alt-64** — lava lamp
-- **alt-65** — colorful commit graph
-- **alt-66** — syntax rainbow
-- **alt-67** — rainbow banner
-- **alt-68** — pixel rainbow
-- **alt-69** — full-spectrum glitch
-- **alt-70** — pastel
-- **alt-71** — jewel tones
-- **alt-72** — neon sign
-- **alt-73** — holographic
-- **alt-74** — gradient keycap
-- **alt-75** — rainbow badge
-- **alt-76** — sticker sheet
-- **alt-77** — rainbow progress
-- **alt-78** — spectrum EQ
-- **alt-79** — stripes terminal
-- **alt-80** — gradient planet
-- **alt-81** — rainbow crown
-- **alt-82** — colorful pizza
-- **alt-83** — rainbow coffee
-- **alt-84** — rubber duck deluxe
-- **alt-85** — rainbow flag
-- **alt-86** — gradient blade
-- **alt-87** — rainbow compass
-- **alt-88** — colorful constellation
-- **alt-89** — rainbow puzzle
-- **alt-90** — AP.exe colorful
-- **alt-91** — colorful binary
-- **alt-92** — rainbow timeline
-- **alt-93** — kaleidoscope
-- **alt-94** — gradient type
-- **alt-95** — prism
-- **alt-96** — colorful rocket
-- **alt-97** — rainbow eye
-- **alt-98** — color wave
-- **alt-99** — gradient heart
-- **alt-100** — the ultimate
+- **alt-51** â€” rainbow frame
+- **alt-52** â€” sunset terminal
+- **alt-53** â€” ocean waves
+- **alt-54** â€” candy
+- **alt-55** â€” rainbow letters
+- **alt-56** â€” fire
+- **alt-57** â€” frost
+- **alt-58** â€” forest
+- **alt-59** â€” neon city
+- **alt-60** â€” grid horizon
+- **alt-61** â€” confetti
+- **alt-62** â€” mesh blobs
+- **alt-63** â€” aurora
+- **alt-64** â€” lava lamp
+- **alt-65** â€” colorful commit graph
+- **alt-66** â€” syntax rainbow
+- **alt-67** â€” rainbow banner
+- **alt-68** â€” pixel rainbow
+- **alt-69** â€” full-spectrum glitch
+- **alt-70** â€” pastel
+- **alt-71** â€” jewel tones
+- **alt-72** â€” neon sign
+- **alt-73** â€” holographic
+- **alt-74** â€” gradient keycap
+- **alt-75** â€” rainbow badge
+- **alt-76** â€” sticker sheet
+- **alt-77** â€” rainbow progress
+- **alt-78** â€” spectrum EQ
+- **alt-79** â€” stripes terminal
+- **alt-80** â€” gradient planet
+- **alt-81** â€” rainbow crown
+- **alt-82** â€” colorful pizza
+- **alt-83** â€” rainbow coffee
+- **alt-84** â€” rubber duck deluxe
+- **alt-85** â€” rainbow flag
+- **alt-86** â€” gradient blade
+- **alt-87** â€” rainbow compass
+- **alt-88** â€” colorful constellation
+- **alt-89** â€” rainbow puzzle
+- **alt-90** â€” AP.exe colorful
+- **alt-91** â€” colorful binary
+- **alt-92** â€” rainbow timeline
+- **alt-93** â€” kaleidoscope
+- **alt-94** â€” gradient type
+- **alt-95** â€” prism
+- **alt-96** â€” colorful rocket
+- **alt-97** â€” rainbow eye
+- **alt-98** â€” color wave
+- **alt-99** â€” gradient heart
+- **alt-100** â€” the ultimate
 
 ### Wave 3 (101-120): 2026 design trends
 
-- **alt-101** — bento grid
-- **alt-102** — kinetic type
-- **alt-103** — variable weight
-- **alt-104** — retro mono
-- **alt-105** — hand-drawn
-- **alt-106** — maximalist serif
-- **alt-107** — glassmorphism
-- **alt-108** — duotone bold
-- **alt-109** — organic blob
-- **alt-110** — brutalism
-- **alt-111** — quiet-luxury serif
-- **alt-112** — Y2K chrome
-- **alt-113** — monogram badge
-- **alt-114** — negative space
-- **alt-115** — one-line art
-- **alt-116** — isometric 3D
-- **alt-117** — sticker pop
-- **alt-118** — halftone
-- **alt-119** — mesh maximalism
-- **alt-120** — trend mashup
+- **alt-101** â€” bento grid
+- **alt-102** â€” kinetic type
+- **alt-103** â€” variable weight
+- **alt-104** â€” retro mono
+- **alt-105** â€” hand-drawn
+- **alt-106** â€” maximalist serif
+- **alt-107** â€” glassmorphism
+- **alt-108** â€” duotone bold
+- **alt-109** â€” organic blob
+- **alt-110** â€” brutalism
+- **alt-111** â€” quiet-luxury serif
+- **alt-112** â€” Y2K chrome
+- **alt-113** â€” monogram badge
+- **alt-114** â€” negative space
+- **alt-115** â€” one-line art
+- **alt-116** â€” isometric 3D
+- **alt-117** â€” sticker pop
+- **alt-118** â€” halftone
+- **alt-119** â€” mesh maximalism
+- **alt-120** â€” trend mashup
+- **alt-121** â€” neobrutal box
+- **alt-122** â€” neo terminal
+- **alt-123** â€” sticker stack
+- **alt-124** â€” giant outline
+- **alt-125** â€” neo bento
+
 
 
