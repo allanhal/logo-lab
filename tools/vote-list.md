@@ -128,6 +128,9 @@
 - **alt-118** — halftone
 - **alt-119** — mesh maximalism
 - **alt-120** — trend mashup
+
+### Wave 4 (121-125): neobrutalism
+
 - **alt-121** — neobrutal box
 - **alt-122** — neo terminal
 - **alt-123** — sticker stack

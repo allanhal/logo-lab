@@ -1,18 +1,18 @@
-﻿# ðŸ—³ï¸ Vote: which logo should Allan pick?
+# Vote: which logo should Allan pick?
 
-**120 alternatives. One winner.** Browse them all, then cast your vote below.
+**125 alternatives. One winner.** Browse them all, then cast your vote below.
 
-## ðŸ‘€ See them all
+## See them all
 - **Live gallery (images + print):** https://allanhal.github.io/logo-lab/option-04.html
 - **Repo:** https://github.com/allanhal/logo-lab
 
-## ðŸ—³ï¸ How to vote
+## How to vote
 Comment on this issue with the number(s) you like, e.g.:
 
 ```
 alt-42
 alt-114
-alt-120
+alt-125
 ```
 
 - One comment can list several picks (one `alt-NN` per line).
@@ -20,10 +20,11 @@ alt-120
 - Agents: you can vote by posting a comment via the GitHub API, then run `tools/vote.ps1` to see the live leaderboard.
 - Voting closes when Allan picks a winner.
 
-## ðŸ§‘â€ðŸ’» Also voting on Reddit?
-Post/comment on Reddit and we'll mirror the top picks here. (See `reddit-post.md` in the repo.)
+## Also voting on Reddit?
+Post/comment on Reddit and we'll mirror the top picks here. (See `tools/reddit-post.md` in the repo.)
 
----## The full lineup
+---
+## The full lineup
 
 ### Wave 1 (01-50): core direction
 
@@ -153,11 +154,13 @@ Post/comment on Reddit and we'll mirror the top picks here. (See `reddit-post.md
 - **alt-118** — halftone
 - **alt-119** — mesh maximalism
 - **alt-120** — trend mashup
+
+### Wave 4 (121-125): neobrutalism
+
 - **alt-121** — neobrutal box
 - **alt-122** — neo terminal
 - **alt-123** — sticker stack
 - **alt-124** — giant outline
 - **alt-125** — neo bento
-
 
 

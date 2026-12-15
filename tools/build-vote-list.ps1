@@ -10,6 +10,7 @@ $sb = New-Object System.Text.StringBuilder
 $w1 = New-Object System.Text.StringBuilder
 $w2 = New-Object System.Text.StringBuilder
 $w3 = New-Object System.Text.StringBuilder
+$w4 = New-Object System.Text.StringBuilder
 foreach ($m in $items) {
     $num  = $m.Groups[1].Value
     $name = $m.Groups[2].Value
@@ -17,7 +18,8 @@ foreach ($m in $items) {
     $line = "- **$num** $dash $name"
     if ($n -le 50)  { [void]$w1.AppendLine($line) }
     elseif ($n -le 100) { [void]$w2.AppendLine($line) }
-    else { [void]$w3.AppendLine($line) }
+    elseif ($n -le 120) { [void]$w3.AppendLine($line) }
+    else { [void]$w4.AppendLine($line) }
 }
 [void]$sb.AppendLine("## The full lineup")
 [void]$sb.AppendLine("")
@@ -30,5 +32,8 @@ foreach ($m in $items) {
 [void]$sb.AppendLine("### Wave 3 (101-120): 2026 design trends")
 [void]$sb.AppendLine("")
 [void]$sb.AppendLine($w3.ToString())
+[void]$sb.AppendLine("### Wave 4 (121-125): neobrutalism")
+[void]$sb.AppendLine("")
+[void]$sb.AppendLine($w4.ToString())
 Set-Content -Path (Join-Path $PSScriptRoot "vote-list.md") -Value $sb.ToString() -Encoding UTF8
 Write-Host ("Wrote vote-list.md with " + $items.Count + " items")
